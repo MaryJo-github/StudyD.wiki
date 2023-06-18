@@ -21,11 +21,11 @@ Week06 에서는 SOLID 원칙을 준수하도록 기존에 작성했던 코드�
 
 ### ✅ 실험 1
 #### Mary
-1. 기존에는 ContactBook 타입에서 메뉴 출력 및 사용자 입력, 입력 유효성 검사 등 모든 기능을 해주었습니다.
+1️⃣ 기존에는 ContactBook 타입에서 메뉴 출력 및 사용자 입력, 입력 유효성 검사 등 모든 기능을 해주었습니다.
 이는 SRP 원칙에 어긋난다고 생각하여 하나의 책임만 가질 수 있도록 분리하였습니다.
 <details>
 <summary>기능 분리 예시(ContactParser)</summary>
-<div markdown="1">
+
 ``` swift
 enum ContactParser {
     static func parse(from input: String) throws -> Contact {
@@ -59,31 +59,39 @@ enum ContactParser {
 ```
 </div>
 </details>
+
 <details>
 <summary>코드 구조 변경</summary>
-<div markdown="1">
+
 - 기존 구조 <br/>
-. <br/>
-└── ios-career-9_refactoring <br/>
-    ├── ContactBook.swift <br/>
-    └── main.swift <br/>
+
+```
+.
+└── ios-career-9_refactoring
+    ├── ContactBook.swift
+    └── main.swift
+```
 </br>
-- 수정 구조 <br/>
-. <br/>
-└── ios-career-9_refactoring <br/>
-    ├── Contact.swift <br/>
-    ├── ContactBook.swift <br/>
-    ├── ContactBookError.swift <br/>
-    ├── ContactBookManager.swift <br/>
-    ├── ContactBookable.swift <br/>
-    ├── ContactParser.swift <br/>
-    └── main.swift <br/>
+- 수정 구조
+
+```
+.
+└── ios-career-9_refactoring
+    ├── Contact.swift
+    ├── ContactBook.swift
+    ├── ContactBookError.swift
+    ├── ContactBookManager.swift
+    ├── ContactBookable.swift
+    ├── ContactParser.swift
+    └── main.swift
+```
 </div>
 </details>
-2. DIP 원칙을 지키기 위해 ContactkBookManager에서 ContackBook 인스턴스를 생성하는 것 대신 ContactBookable 프로토콜을 준수하는 프로퍼티를 생성하였습니다. 이렇게 하면 ContackBook과 ContackBookManager가 직접 의존하지 않고 추상화 시킨 객체인 ContackBookable 프로토콜에 의존하게 됩니다.
+2️⃣ DIP 원칙을 지키기 위해 ContactkBookManager에서 ContackBook 인스턴스를 생성하는 것 대신 ContactBookable 프로토콜을 준수하는 프로퍼티를 생성하였습니다. 이렇게 하면 ContackBook과 ContackBookManager가 직접 의존하지 않고 추상화 시킨 객체인 ContackBookable 프로토콜에 의존하게 됩니다.
 <details>
 <summary>ContactBookable 프로토콜 생성 및 의존성 주입</summary>
 <div markdown="1">
+
 ``` swift
 protocol ContactBookable {
     var contactList: [Contact] { get }
@@ -99,7 +107,6 @@ struct ContactBookManager {
     ...
 }
 ```
-
 </div>
 </details>
 
